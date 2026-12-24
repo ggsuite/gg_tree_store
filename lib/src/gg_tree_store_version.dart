@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `gg_tree_store` package.
-const String ggTreeStoreVersion = '0.0.1';
+const String ggTreeStoreVersion = '1.0.0';
