@@ -8,4 +8,5 @@
 /// turn, exchange, and lead old formats to the current one.
 library;
 
-export 'src/gg_tree_store.dart';
+export 'src/tree_storage.dart';
+export 'src/tree_store.dart';
