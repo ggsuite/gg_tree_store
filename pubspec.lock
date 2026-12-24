@@ -65,6 +65,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.19.1"
+  colorize:
+    dependency: transitive
+    description:
+      name: colorize
+      sha256: "584746cd6ba1cba0633b6720f494fe6f9601c4170f0666c1579d2aa2a61071ba"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
   convert:
     dependency: transitive
     description:
@@ -89,6 +97,94 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.8"
+  dna_blog:
+    dependency: transitive
+    description:
+      name: dna_blog
+      sha256: "6e6eb554b4fddf183c82f5db6a5e94087241f0fdd15fe91f05a792b7fea05279"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.1"
+  dna_clean_code:
+    dependency: transitive
+    description:
+      name: dna_clean_code
+      sha256: b909174f3f920217f6a909ab777ce5ea037304f8e80aef17ac33949e90cc319c
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.3"
+  dna_ggsuite:
+    dependency: "direct dev"
+    description:
+      name: dna_ggsuite
+      sha256: "48a7e849c61c0eb62966f0a53c5a688e8622c1fc47cb2adaa1fa7a2230a7ff1d"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
+  dna_github:
+    dependency: transitive
+    description:
+      name: dna_github
+      sha256: e052b7677b537b96ad6198b1a9eb4369974ee5c3f52a00e828e507db3b40a41b
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.1"
+  dna_guides:
+    dependency: transitive
+    description:
+      name: dna_guides
+      sha256: bac337c9b074465b4be12650ba6ebe2967f0fc68f603ab9043d3ca79975bcfda
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.4.1"
+  dna_index:
+    dependency: transitive
+    description:
+      name: dna_index
+      sha256: "9143ad7ae117a718cb3aa49a412cde114944eb51447775f68767f6b4bc8389ce"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.4.1"
+  dna_install:
+    dependency: transitive
+    description:
+      name: dna_install
+      sha256: "9f985e2047085ca06169fb015f955291cc2fc9ae7907468d1b0b272caaddec85"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.1"
+  dna_readme:
+    dependency: transitive
+    description:
+      name: dna_readme
+      sha256: e926b92b8f9c198b6576cef836816e27c4ec5dd00bffb2fbb8a5bb549ddf3a25
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.1"
+  dna_scripts:
+    dependency: transitive
+    description:
+      name: dna_scripts
+      sha256: "18bb046068be5756e432b79e07dee5ae06d3e1a7368793c13d2d5e84b0d2a91a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.1"
+  dna_translate:
+    dependency: transitive
+    description:
+      name: dna_translate
+      sha256: "153cef7d6ed4866838e2a627676e7eb36c6880b6834961204094006fa1d3e39a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.1"
+  dna_vscode:
+    dependency: transitive
+    description:
+      name: dna_vscode
+      sha256: "305ed6b5b06b247f78a92edb3e92415ea1d0dd6786bfb1427b57b72c8661ab98"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.1"
   ffi:
     dependency: transitive
     description:
@@ -113,6 +209,62 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.2.0"
+  gg_args:
+    dependency: transitive
+    description:
+      name: gg_args
+      sha256: "15b87445a2df8a7c27d82b4b46f7fda983925fea363db17f9fc683f4df8a430c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.2.2"
+  gg_capture_print:
+    dependency: transitive
+    description:
+      name: gg_capture_print
+      sha256: "3c35399877ccc15f8ea2e768064b1db847a4f71c303708ea1cd52d8934bc0417"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.1"
+  gg_console_colors:
+    dependency: transitive
+    description:
+      name: gg_console_colors
+      sha256: "587848a714df37ff255f18e8530b0dc7a49097c62e6692b91c70361ad4df6af2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.0"
+  gg_hash:
+    dependency: transitive
+    description:
+      name: gg_hash
+      sha256: abdfced31345e21f7bd105461db5544bf48c2ff288429e9dcd43fc693cfa2e28
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.3.0"
+  gg_json:
+    dependency: transitive
+    description:
+      name: gg_json
+      sha256: a6094996fcb1aa36f209060f0db1fefcd02fcd11649491763138331eb5dac253
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.3.0"
+  gg_log:
+    dependency: transitive
+    description:
+      name: gg_log
+      sha256: dd0d9be07ff9b57e266771bb1cfd0f07f585019ccafe6543def6917a7acd7ae5
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.0"
+  gg_process:
+    dependency: transitive
+    description:
+      name: gg_process
+      sha256: "0a51b2a50b134b7c287a6fe5219b84757659f42158dbfd1f957557dea61f949f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.6.0"
   glob:
     dependency: transitive
     description:
@@ -121,6 +273,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  helix:
+    dependency: "direct dev"
+    description:
+      name: helix
+      sha256: "21ca6620ae2f14c384b134d98ca56b2f589cc7e219b830e49c94a85ef405419a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.19.0"
   http_multi_server:
     dependency: transitive
     description:
@@ -185,6 +345,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  mocktail:
+    dependency: transitive
+    description:
+      name: mocktail
+      sha256: "5e1bf53cc7baa8062a33b84424deb61513858ea05c601b8509e683815b5914aa"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.5"
   package_config:
     dependency: transitive
     description:
@@ -217,6 +385,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.1"
+  recase:
+    dependency: transitive
+    description:
+      name: recase
+      sha256: e4eb4ec2dcdee52dcf99cb4ceabaffc631d7424ee55e56f280bc039737f89213
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.1.0"
   shelf:
     dependency: transitive
     description:
