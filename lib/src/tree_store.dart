@@ -35,7 +35,8 @@ class TreeStore {
   /// - [node] The node that holds the values
   /// - [storage] Where the documents are kept
   /// - [document] The name of the first document, see [load]
-  /// - [within] The key of the node data the values are kept below
+  /// - [within] The key of the node data the values are kept below. It can
+  ///   be a path such as `saved/plant`.
   /// - [steps] Lead older documents to the current format. The first step
   ///   leads from nothing to version 1, the second one from 1 to 2, and so on.
   ///   So their number is the current version. Without steps it is 1.
@@ -157,7 +158,7 @@ class TreeStore {
     _current = next;
     _cancel();
     try {
-      _unifyType(values);
+      _unifyTypes(values);
       node.set<Json>(_query, values, extend: true);
     } catch (_) {
       _current = previous;
@@ -167,14 +168,18 @@ class TreeStore {
 
   // ...........................................................................
   /// The tree replaces a map only by one of the same type. A literal in the
-  /// data of a node often has another one, e.g. `Map<String, int>`. So it is
-  /// exchanged for an equal map first, which is no change to report.
-  void _unifyType(Json values) {
-    final present = node.getOrNull<Json>(_query);
-    if (present != null && present.runtimeType != values.runtimeType) {
-      node.data
-        ..removeValue(within)
-        ..set<Json>(within, {...present}, extend: true);
+  /// data of a node often has another one, e.g. `Map<String, int>`, and so
+  /// have the maps around it. They are exchanged for equal maps first, which
+  /// is no change to report.
+  void _unifyTypes(Json values) {
+    var parent = node.data;
+    for (final key in within.split(RegExp('[/.]'))) {
+      final child = parent[key];
+      if (child is! Json) {
+        return;
+      }
+      final hasOtherType = child.runtimeType != values.runtimeType;
+      parent = hasOtherType ? parent[key] = <String, dynamic>{...child} : child;
     }
   }
 

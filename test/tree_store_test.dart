@@ -122,6 +122,28 @@ void main() {
         }
       });
 
+      test('replaces initial values of any map type below a path', () {
+        bed = Tree<Json>(
+          key: 'bed',
+          data: {
+            'saved': {
+              'plant': {'height': 1},
+            },
+          },
+        );
+        store = TreeStore(
+          node: bed,
+          storage: storage,
+          document: 'roses',
+          within: 'saved/plant',
+        );
+        expect(bed.data, {
+          'saved': {
+            'plant': {'height': 40, 'color': 'red'},
+          },
+        });
+      });
+
       test('saves the old document before it is exchanged', () async {
         open('roses');
         bed.set('./#values/height', 60);
