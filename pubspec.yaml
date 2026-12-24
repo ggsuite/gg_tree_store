@@ -1,6 +1,6 @@
 name: gg_tree_store
 description: "Saves the values of a gg_tree node as a JSON document: load, save once per turn, exchange, and lead old formats to the current one."
-version: 0.0.1
+version: 1.0.0
 repository: https://github.com/ggsuite/gg_tree_store.git
 
 environment:
@@ -10,3 +10,6 @@ dev_dependencies:
   helix: ^1.19.0
   lints: ^6.1.0
   test: ^1.34.0
+dependencies:
+  gg_json: ^4.3.0
+  gg_tree: ^2.9.0
