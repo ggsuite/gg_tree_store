@@ -6,6 +6,7 @@
 
 import 'dart:async';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:gg_json/gg_json.dart';
 import 'package:gg_tree/gg_tree.dart';
 import 'package:gg_tree_store/gg_tree_store.dart';
@@ -471,6 +472,116 @@ void main() {
         expect(storage.writes, [
           'roses: {"version":1,"values":{"height":60,"color":"red"}}',
         ]);
+      });
+    });
+
+    group('delay', () {
+      const delay = Duration(milliseconds: 300);
+
+      void openDelayed() => store = TreeStore(
+        node: bed,
+        storage: storage,
+        document: 'roses',
+        delay: delay,
+      );
+
+      test('writes many changes once, counted from the first', () {
+        fakeAsync((async) {
+          openDelayed();
+          for (var i = 1; i <= 50; i++) {
+            bed.set('./#values/height', 100 + i);
+            async.elapse(const Duration(milliseconds: 5));
+          }
+          async.elapse(const Duration(milliseconds: 49));
+          expect(storage.writes, isEmpty);
+          async.elapse(const Duration(milliseconds: 1));
+          expect(storage.writes.single, contains('"height":150'));
+
+          bed.set('./#values/height', 200);
+          async.elapse(const Duration(milliseconds: 299));
+          expect(storage.writes, hasLength(1));
+          async.elapse(const Duration(milliseconds: 1));
+          expect(storage.writes, hasLength(2));
+        });
+      });
+
+      test('is not waited for by save, load and dispose', () {
+        fakeAsync((async) {
+          openDelayed();
+          for (final (i, write) in [
+            store.save,
+            () => store.load('tulips'),
+            store.dispose,
+          ].indexed) {
+            bed.set('./#values/height', 100 + i);
+            write();
+            expect(storage.writes, hasLength(i + 1));
+            if (i != 1) {
+              expect(async.pendingTimers, isEmpty);
+            }
+          }
+        });
+      });
+    });
+
+    group('missing', () {
+      void openMissing(MissingDocument missing, String document) =>
+          store = TreeStore(
+            node: bed,
+            storage: storage,
+            document: document,
+            missing: missing,
+            steps: [
+              (_, _) => throw StateError('no step'),
+              (_, _) => throw StateError('no step'),
+            ],
+          );
+
+      setUp(() {
+        bed.set('./#values', <String, dynamic>{'height': 1}, extend: true);
+        storage.texts['roses'] = roses.replaceFirst('1', '2');
+      });
+
+      test('keep writes what the node holds and changes nothing', () async {
+        final changes = <TreeChange<Json>>[];
+        bed.addListener(changes.add);
+        openMissing(MissingDocument.keep, 'lilies');
+        expect(changes, isEmpty);
+        expect(storage.writes, ['lilies: {"version":2,"values":{"height":1}}']);
+
+        store.load('asters');
+        storage.texts.remove('asters');
+        store.reload();
+        await nextTurn();
+        expect(storage.writes.skip(1), [
+          'asters: {"version":2,"values":{"height":1}}',
+          'asters: {"version":2,"values":{"height":1}}',
+        ]);
+
+        store.load('roses');
+        expect(bed.get<int>('./#values/height'), 40);
+      });
+
+      test('fail throws and changes nothing', () {
+        final isMissing = throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            'Document "lilies" is missing',
+          ),
+        );
+        expect(() => openMissing(MissingDocument.fail, 'lilies'), isMissing);
+        expect(bed.data['values'], {'height': 1});
+
+        openMissing(MissingDocument.fail, 'roses');
+        expect(() => store.load('lilies'), isMissing);
+        expect(store.document, 'roses');
+        expect(bed.get<int>('./#values/height'), 40);
+
+        storage.texts.remove('roses');
+        expect(store.reload, throwsStateError);
+        expect(bed.get<int>('./#values/height'), 40);
+        expect(storage.writes, isEmpty);
       });
     });
 

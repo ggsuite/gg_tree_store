@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 - 2026-12-25
+
+### Added
+
+- Save a node with the nodes below it as a document, with `SubtreeStore`
+- List and delete documents, with `TreeDirectory`
+- Write with a delay, with `delay`
+- Choose what happens when a document is missing, with `missing`
+
+### Changed
+
+- Name subtrees in the package description
+
 ## 1.0.0 - 2026-12-24
 
 ### Added

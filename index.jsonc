@@ -9,13 +9,13 @@
   "name": "gg_tree_store",
 
   // 1-2 sentence summary about this repo.
-  "summary": "Saves the values of a gg_tree node as a JSON document and loads them again.",
+  "summary": "Saves the values of a gg_tree node, or the node with all nodes below it, as a JSON document and loads them again.",
 
   // 1-3 bullet points: the problem space.
   "domain": [
-    "documents of node values: load, save once per turn, exchange, reload",
+    "documents of node values and of subtrees: load, save once per turn or delayed, exchange, reload",
     "format versions: steps from one version to the next",
-    "storage interface with synchronous reading, storage in memory",
+    "storage interfaces: synchronous reading, listing, deleting; storage in memory",
   ],
 
   // The repos this one depends on and the repos depending on it.
@@ -23,8 +23,8 @@
   "interfaces": {
     // "<repo-a>": "why / API"
     "uses": {
-      "gg_json": "Json, the type of the node data",
-      "gg_tree": "Tree, change listeners",
+      "gg_json": "Json, the type of the node data; isValidJsonKey",
+      "gg_tree": "Tree, change listeners, adding, moving and removing nodes",
     },
 
     // "<repo-b>": "why / API"

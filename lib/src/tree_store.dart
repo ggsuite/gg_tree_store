@@ -10,7 +10,22 @@ import 'dart:convert';
 import 'package:gg_json/gg_json.dart';
 import 'package:gg_tree/gg_tree.dart';
 
+import 'node_values.dart';
 import 'tree_storage.dart';
+
+// #############################################################################
+/// What a store does when its document is not in the storage
+enum MissingDocument {
+  /// It starts without values. All steps are applied.
+  empty,
+
+  /// It keeps what the node holds, and writes that at once. No step is
+  /// applied: what the host has built has the current format.
+  keep,
+
+  /// It throws a [StateError] that names the document
+  fail,
+}
 
 // #############################################################################
 /// Leads the values of a document from one format version to the next.
@@ -42,6 +57,9 @@ class TreeStore {
   ///   So their number is the current version. Without steps it is 1.
   /// - [source] Provides the data the steps of a document get. It is called
   ///   only when a document is converted.
+  /// - [delay] How long the first change that is not saved waits until it is
+  ///   written. Further changes are written with it and do not move it.
+  /// - [missing] What to do when a document is not in the storage
   TreeStore({
     required this.node,
     required this.storage,
@@ -49,6 +67,8 @@ class TreeStore {
     this.within = 'values',
     this.steps = const [],
     this.source,
+    this.delay = Duration.zero,
+    this.missing = MissingDocument.empty,
   }) {
     _open(document);
     node.addListener(_onChange);
@@ -69,6 +89,12 @@ class TreeStore {
   /// Provides the data the steps of a document get
   final Json Function(String document)? source;
 
+  /// How long a change waits until it is written, at most
+  final Duration delay;
+
+  /// What happens when a document is not in the storage
+  final MissingDocument missing;
+
   /// The name of the document the node holds
   String get document => _current!.name;
 
@@ -85,6 +111,7 @@ class TreeStore {
   /// - A newer document is not converted. It keeps its version and what is
   ///   unknown in it
   /// - Throws a [FormatException] when [document] is damaged
+  /// - A missing document is handled as [missing] says
   /// - When something throws, the node keeps its values and its document
   void load(String document) {
     save();
@@ -92,7 +119,8 @@ class TreeStore {
   }
 
   // ...........................................................................
-  /// Writes what has changed, without waiting for the end of the turn
+  /// Writes what has changed, without waiting for the end of the turn or of
+  /// the [delay]
   void save() {
     _cancel();
     final current = _current!;
@@ -125,9 +153,7 @@ class TreeStore {
   _Document? _current;
   Timer? _timer;
 
-  String get _query => './#$within';
-
-  Json get _values => node.getOrNull<Json>(_query) ?? {};
+  Json get _values => readValues(node, within);
 
   // ...........................................................................
   void _cancel() {
@@ -144,7 +170,7 @@ class TreeStore {
         change is TreeDataChange<Json> &&
         change.touches(within);
     if (isOfInterest) {
-      _timer ??= Timer(Duration.zero, save);
+      _timer ??= Timer(delay, save);
     }
   }
 
@@ -158,8 +184,9 @@ class TreeStore {
     _current = next;
     _cancel();
     try {
-      _unifyTypes(values);
-      node.set<Json>(_query, values, extend: true);
+      if (values != null) {
+        writeValues(node, within, values);
+      }
     } catch (_) {
       _current = previous;
       rethrow;
@@ -167,26 +194,18 @@ class TreeStore {
   }
 
   // ...........................................................................
-  /// The tree replaces a map only by one of the same type. A literal in the
-  /// data of a node often has another one, e.g. `Map<String, int>`, and so
-  /// have the maps around it. They are exchanged for equal maps first, which
-  /// is no change to report.
-  void _unifyTypes(Json values) {
-    var parent = node.data;
-    for (final key in within.split(RegExp('[/.]'))) {
-      final child = parent[key];
-      if (child is! Json) {
-        return;
-      }
-      final hasOtherType = child.runtimeType != values.runtimeType;
-      parent = hasOtherType ? parent[key] = <String, dynamic>{...child} : child;
-    }
-  }
-
-  // ...........................................................................
-  /// Reads a document and leads it to the current format
-  (_Document, Json) _read(String name) {
+  /// Reads a document and leads it to the current format. The values are null
+  /// when the node keeps those it has.
+  (_Document, Json?) _read(String name) {
     final text = storage.read(name);
+    if (text == null && missing == MissingDocument.fail) {
+      throw StateError('Document "$name" is missing');
+    }
+    if (text == null && missing == MissingDocument.keep) {
+      final kept = jsonEncode({'version': version, 'values': _values});
+      storage.write(name, kept);
+      return (_Document.parse(name, kept).$1, null);
+    }
     if (text == null && steps.isEmpty) {
       return _Document.parse(
         name,
