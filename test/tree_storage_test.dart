@@ -25,5 +25,40 @@ void main() {
       MemoryTreeStorage(texts).write('a', '2');
       expect(texts, {'a': '1'});
     });
+
+    group('lists its documents', () {
+      final storage = MemoryTreeStorage({
+        'bedding': '1',
+        'bed/tulips': '2',
+        'bed/roses': '3',
+      });
+
+      test('sorted', () {
+        expect(storage, isA<TreeDirectory>());
+        expect(storage.documents(), ['bed/roses', 'bed/tulips', 'bedding']);
+      });
+
+      test('that start with a prefix', () {
+        expect(storage.documents(prefix: 'bed/'), ['bed/roses', 'bed/tulips']);
+        expect(storage.documents(prefix: 'lawn/'), isEmpty);
+      });
+    });
+
+    group('deletes', () {
+      test('a document, also one that is missing', () {
+        final storage = MemoryTreeStorage({'a': '1', 'b': '2'});
+        storage
+          ..delete('a')
+          ..delete('a');
+        expect(storage.read('a'), isNull);
+        expect(storage.documents(), ['b']);
+      });
+
+      test('while the documents are walked', () {
+        final storage = MemoryTreeStorage({'a': '1', 'b': '2'});
+        storage.documents().forEach(storage.delete);
+        expect(storage.texts, isEmpty);
+      });
+    });
   });
 }
