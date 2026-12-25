@@ -1,5 +1,5 @@
 name: gg_tree_store
-description: "Saves the values of a gg_tree node as a JSON document: load, save once per turn, exchange, and lead old formats to the current one."
+description: "Saves the values of a gg_tree node, or a node with all nodes below it, as a JSON document: load, save, exchange, and lead old formats to the current one."
 version: 1.0.0
 repository: https://github.com/ggsuite/gg_tree_store.git
 

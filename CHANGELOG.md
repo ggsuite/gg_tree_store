@@ -2,14 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- Save a node with the nodes below it as a document, with `SubtreeStore`
+- List and delete documents, with `TreeDirectory`
+- Write with a delay, with `delay`
+- Choose what happens when a document is missing, with `missing`
+
 ### Changed
 
-- Save a node with the nodes below it as a document
-
-Add SubtreeStore, which saves keys, order and values of all nodes
-Add TreeDirectory to list and delete documents
-Write with a delay
-Choose what happens when a document is missing
+- Name subtrees in the package description
 
 ## 1.0.0 - 2026-12-24
 
